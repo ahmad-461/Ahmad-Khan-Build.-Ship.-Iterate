@@ -57,7 +57,7 @@ export default function Skills() {
             Technical Skills
           </h2>
           <p className="text-sm sm:text-base text-[#f8fafc]/60 max-w-2xl mx-auto leading-relaxed">
-            A premium selection of technologies backed by production-ready implementation, professional workflows, and robust codebases.
+            Technologies used or explored in the projects in this portfolio.
           </p>
         </div>
 

@@ -7,23 +7,23 @@ export default function About() {
   const stats = [
     {
       id: 1,
-      metric: "7+",
-      label: "Live Projects",
-      desc: "Production-ready, interactive web tools used daily.",
+      metric: "8",
+      label: "Featured Projects",
+      desc: "Web applications with live demo links.",
       icon: <Award className="w-6 h-6 text-[#06b6d4]" />,
     },
     {
       id: 2,
-      metric: "7",
+      metric: "6",
       label: "Full-Stack Apps",
-      desc: "End-to-end integration with custom logic & secure databases.",
+      desc: "Projects categorized as full-stack in this portfolio.",
       icon: <Briefcase className="w-6 h-6 text-[#06b6d4]" />,
     },
     {
       id: 3,
-      metric: "6+",
-      label: "AI Integrations",
-      desc: "Deploying generative API workflows & prompt-engineered features.",
+      metric: "6",
+      label: "AI-Powered Projects",
+      desc: "Projects designed around AI-enabled features.",
       icon: <Cpu className="w-6 h-6 text-[#06b6d4]" />,
     },
   ];
@@ -46,16 +46,16 @@ export default function About() {
                 About Me
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-[#f8fafc] tracking-tight">
-                Driving Software Innovation as an Architect
+                Building Practical Software Solutions
               </h2>
             </div>
 
             <p className="text-base sm:text-lg text-[#f8fafc]/80 leading-relaxed max-w-2xl">
-              I&apos;m a Computer Science student at Nawaz Sharif University of Agriculture, Multan, building portfolio projects for internship applications.
+              I&apos;m a BS Computer Science student at MNS University of Agriculture, Multan, interested in full-stack development, AI integration, and building practical web applications.
             </p>
 
             <p className="text-base sm:text-lg text-[#f8fafc]/80 leading-relaxed max-w-2xl">
-              I work as product owner and decision-maker, directing AI coding agents (<span className="text-[#06b6d4] font-medium">Jules by Google Labs</span>) for implementation while handling architecture, prompt design, and design direction myself. My projects focus on freelancer tooling, document processing, and polished user interfaces.
+              I use AI-assisted development workflows, including <span className="text-[#06b6d4] font-medium">Jules by Google Labs</span>, while focusing on product architecture, prompt design, interface decisions, testing, and continuous improvement. My portfolio explores freelancer productivity, document processing, data analytics, and interactive experiences.
             </p>
 
             {/* Added Get In Touch action button - ensuring optimal mobile click size */}

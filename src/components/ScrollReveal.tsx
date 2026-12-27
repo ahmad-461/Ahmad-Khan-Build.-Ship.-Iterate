@@ -12,6 +12,10 @@ export default function ScrollReveal({ children, className = "" }: ScrollRevealP
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -23,8 +27,8 @@ export default function ScrollReveal({ children, className = "" }: ScrollRevealP
         }
       },
       {
-        threshold: 0.1, // trigger when 10% of the element is visible
-        rootMargin: "0px 0px -50px 0px", // triggers slightly before entering viewport
+        threshold: 0, // also work for sections taller than a mobile viewport
+        rootMargin: "0px", // triggers slightly before entering viewport
       }
     );
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Terminal, ChevronDown } from "lucide-react";
+import { Terminal, ChevronDown, Download } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -84,7 +84,7 @@ export default function Hero() {
               style={{ animationDelay: "300ms" }}
               className="animate-fade-in-up text-base sm:text-lg lg:text-xl text-[#f8fafc]/75 leading-relaxed max-w-2xl"
             >
-              Full-Stack Developer & Computer Science Student — turning ideas into live, production-ready applications with Next.js and AI integration.
+              Full-Stack Developer & Computer Science Student — turning ideas into deployed web applications with Next.js and AI integration.
             </p>
 
             {/* Row of Understated Social Icons */}
@@ -96,7 +96,7 @@ export default function Hero() {
                 href="https://github.com/ahmad-461"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="GitHub"
+                title="GitHub" aria-label="GitHub"
                 className="p-2 rounded-lg bg-[#1e293b] border border-[#334155] hover:border-[#06b6d4]/50 text-[#f8fafc]/70 hover:text-[#06b6d4] hover:bg-[#06b6d4]/5 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#06b6d4] focus-visible:outline-none"
               >
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -107,7 +107,7 @@ export default function Hero() {
                 href="https://www.linkedin.com/in/ahmad-khan-77441833a"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="LinkedIn"
+                title="LinkedIn" aria-label="LinkedIn"
                 className="p-2 rounded-lg bg-[#1e293b] border border-[#334155] hover:border-[#06b6d4]/50 text-[#f8fafc]/70 hover:text-[#06b6d4] hover:bg-[#06b6d4]/5 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#06b6d4] focus-visible:outline-none"
               >
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -116,7 +116,7 @@ export default function Hero() {
               </a>
               <a
                 href="mailto:ahmad.khan8747763@gmail.com"
-                title="Email"
+                title="Email" aria-label="Email"
                 className="p-2 rounded-lg bg-[#1e293b] border border-[#334155] hover:border-[#06b6d4]/50 text-[#f8fafc]/70 hover:text-[#06b6d4] hover:bg-[#06b6d4]/5 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#06b6d4] focus-visible:outline-none"
               >
                 <svg className="w-5 h-5 fill-none stroke-current" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -142,13 +142,16 @@ export default function Hero() {
               >
                 Contact Me
               </a>
+              <a href="/Muhammad_Ahmad_Khan_CV.pdf" download className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-lg bg-[#1e293b] hover:bg-[#334155] text-[#f8fafc] border border-[#334155] font-medium transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#06b6d4] focus-visible:outline-none min-h-[44px]">
+                <Download className="w-4 h-4" aria-hidden="true" /> Download CV
+              </a>
             </div>
           </div>
 
           {/* Right: Simulated Code Editor Snippet with proper VS Code Dark+ styling, 500ms delay */}
           <div
             style={{ animationDelay: "500ms" }}
-            className="animate-fade-in-up lg:col-span-5 w-full relative group"
+            className="animate-fade-in-up lg:col-span-5 w-full min-w-0 relative group"
           >
             {/* Soft accent glow behind code editor */}
             <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-[#06b6d4]/10 to-[#22d3ee]/5 blur-xl opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200" />
@@ -163,7 +166,7 @@ export default function Hero() {
                     <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
                     <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
                   </div>
-                  <span className="text-[10px] font-mono text-[#666666] uppercase tracking-wider">Editor Workspace</span>
+                  <span className="text-[10px] font-mono text-[#666666] uppercase tracking-wider">Illustrative Code Preview</span>
                   <div className="w-10" /> {/* Spacer */}
                 </div>
 
@@ -175,12 +178,12 @@ export default function Hero() {
                     <span className="font-semibold">docsim-gemini.ts</span>
                   </div>
                   {/* Tab 2: Muted */}
-                  <div className="flex items-center space-x-2 px-4 py-2 bg-[#181818]/60 hover:bg-[#181818] border-r border-[#2d2d2d] hover:text-[#999] cursor-pointer transition-colors duration-150">
+                  <div className="flex items-center space-x-2 px-4 py-2 bg-[#181818]/60 hover:bg-[#181818] border-r border-[#2d2d2d] cursor-default">
                     <Terminal className="w-3.5 h-3.5 text-[#858585]" />
                     <span>noky-ai.ts</span>
                   </div>
                   {/* Tab 3: Muted */}
-                  <div className="flex items-center space-x-2 px-4 py-2 bg-[#181818]/60 hover:bg-[#181818] border-r border-[#2d2d2d] hover:text-[#999] cursor-pointer transition-colors duration-150">
+                  <div className="flex items-center space-x-2 px-4 py-2 bg-[#181818]/60 hover:bg-[#181818] border-r border-[#2d2d2d] cursor-default">
                     <Terminal className="w-3.5 h-3.5 text-[#858585]" />
                     <span>impossible-quiz.ts</span>
                   </div>
@@ -223,7 +226,7 @@ export default function Hero() {
                   <div className="table-row">
                     <span className="table-cell text-right pr-4 text-[#5a5a5a] select-none w-6">6</span>
                     <span className="table-cell">
-                      <span className="text-[#569cd6]">export async function</span> <span className="text-[#dcdcaa]">checkSimilarity</span>(<span className="text-[#9cdcfe]">docA</span>, <span className="text-[#9cdcfe]">docB</span>) {"{"}
+                      <span className="text-[#569cd6]">export async function</span> <span className="text-[#dcdcaa]">checkSimilarity</span>(<span className="text-[#9cdcfe]">docA</span>: string, <span className="text-[#9cdcfe]">docB</span>: string, <span className="text-[#9cdcfe]">tfIdfEngine</span>: {"{ compare: (a: string, b: string) => number }"}) {"{"}
                     </span>
                   </div>
                   {/* Line 7 */}
@@ -282,7 +285,7 @@ export default function Hero() {
                   <div className="table-row">
                     <span className="table-cell text-right pr-4 text-[#5a5a5a] select-none w-6">15</span>
                     <span className="table-cell">
-                      {"  "}<span className="text-[#569cd6]">const</span> <span className="text-[#4fc1ff]">ai</span> = <span className="text-[#c586c0]">await</span> <span className="text-[#4fc1ff]">ai</span>.<span className="text-[#4fc1ff]">models</span>.<span className="text-[#dcdcaa]">generateContent</span>({"{"}
+                      {"  "}<span className="text-[#569cd6]">const</span> <span className="text-[#9cdcfe]">response</span> = <span className="text-[#c586c0]">await</span> <span className="text-[#4fc1ff]">ai</span>.<span className="text-[#4fc1ff]">models</span>.<span className="text-[#dcdcaa]">generateContent</span>({"{"}
                     </span>
                   </div>
                   {/* Line 16 */}

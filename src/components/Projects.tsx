@@ -53,7 +53,7 @@ export const featuredProjects: Project[] = [
     category: "AI & Natural Language Processing",
     statusBadge: "Live",
     description:
-      "This advanced similarity analyzer leverages a custom, lightweight TF-IDF engine to detect plagiarism across multiple uploaded documents. Integrated Gemini intelligence provides context-aware semantic comparisons and generates polished editorial analysis PDF reports.",
+      "This advanced similarity analyzer leverages a custom, lightweight TF-IDF engine to identify potential text overlap across multiple uploaded documents. Integrated Gemini intelligence provides context-aware semantic comparisons and generates polished editorial analysis PDF reports.",
     techTags: ["Next.js", "Python/Flask", "Supabase", "Gemini API"],
     liveUrl: "https://docsim-checker.vercel.app/",
     sourceUrl: "#",
@@ -66,7 +66,7 @@ export const featuredProjects: Project[] = [
     category: "Healthcare AI",
     statusBadge: "Live",
     description:
-      "This privacy-first healthcare tool uses advanced AI vision to instantly read and interpret doctor prescriptions. The application explains complex medical dosages, safety instructions, and side effects in clear, plain-English within fifteen seconds.",
+      "An AI-assisted tool that extracts prescription text and provides plain-language explanations. Outputs may be inaccurate; confirm prescriptions and medication instructions with a qualified healthcare professional.",
     techTags: ["Next.js", "AI Vision", "Tailwind CSS", "Vercel"],
     liveUrl: "https://medical-120-nu.vercel.app/",
     sourceUrl: "#",
@@ -79,7 +79,7 @@ export const featuredProjects: Project[] = [
     category: "Document Intelligence",
     statusBadge: "AI Powered",
     description:
-      "This document intelligence application translates dense, confusing legalese and contracts into simple, clear explanations for various target audiences. It features a real-time risk assessment engine that automatically flags hidden scam patterns and obligations.",
+      "This document intelligence application translates dense, confusing legalese and contracts into simple, clear explanations for various target audiences. It features a real-time risk assessment engine that highlights potential scam patterns and obligations for further review; it is not legal advice.",
     techTags: ["Next.js", "AI/NLP", "Tailwind CSS", "Vercel"],
     liveUrl: "https://clario-one-delta.vercel.app/",
     sourceUrl: "#",
@@ -158,17 +158,19 @@ export default function Projects({
             Featured Projects
           </h2>
           <p className="text-sm sm:text-base text-[#f8fafc]/60 max-w-2xl mx-auto leading-relaxed">
-            A collection of AI-powered tools and web applications built end-to-end
+            Eight web applications exploring AI, data analytics, productivity, and interactive experiences.
           </p>
         </div>
 
         {/* Filter Tabs */}
         <div className="flex justify-center items-center">
-          <div className="inline-flex p-1.5 rounded-xl bg-[#1e293b] border border-[#334155]/60 shadow-lg gap-2">
+          <div className="inline-flex flex-wrap justify-center p-1.5 rounded-xl bg-[#1e293b] border border-[#334155]/60 shadow-lg gap-2">
             {(["All", "AI-Powered", "Full-Stack"] as const).map((filter) => (
               <button
                 key={filter}
                 onClick={() => setActiveFilter(filter)}
+                aria-pressed={activeFilter === filter}
+                type="button"
                 className={`px-4 py-2 text-xs sm:text-sm font-semibold font-mono rounded-lg transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#06b6d4] focus-visible:outline-none ${
                   activeFilter === filter
                     ? "bg-[#06b6d4] text-white shadow-md shadow-[#06b6d4]/20"
@@ -380,6 +382,7 @@ export default function Projects({
                   <div className="transform group-hover:scale-[1.05] group-hover:rotate-0 transition-transform duration-500">
                     {renderSimulatedPreview()}
                   </div>
+                  <span className="absolute bottom-1 right-2 rounded bg-[#0f172a]/90 px-1.5 py-0.5 text-[11px] text-slate-300">Illustrative preview</span>
                 </div>
 
                 {/* Card Main Area - padding unified to p-6 sm:p-8 */}
@@ -427,7 +430,7 @@ export default function Projects({
                 </div>
 
                 {/* Action Buttons & Case Study Trigger */}
-                <div className="px-6 py-4 sm:px-8 sm:py-5 bg-[#0f172a]/40 border-t border-[#334155]/50 flex flex-col sm:flex-row gap-3">
+                <div className="px-6 py-4 sm:px-8 sm:py-5 bg-[#0f172a]/40 border-t border-[#334155]/50 flex flex-col gap-3">
                   <div className="flex gap-2 w-full">
                     {project.liveUrl === "#" ? (
                       <button
@@ -450,22 +453,7 @@ export default function Projects({
                       </a>
                     )}
 
-                    {project.sourceUrl === "#" ? (
-                      <button
-                        disabled
-                        title="Coming Soon"
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#1e293b]/40 border border-[#334155]/20 text-[#f8fafc]/25 text-xs sm:text-sm font-medium cursor-not-allowed transition-all duration-200"
-                      >
-                        <svg
-                          className="w-4 h-4 fill-current text-[#f8fafc]/25"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-                        </svg>
-                        <span>Source</span>
-                      </button>
-                    ) : (
+                    {project.sourceUrl !== "#" && (
                       <a
                         href={project.sourceUrl}
                         target="_blank"

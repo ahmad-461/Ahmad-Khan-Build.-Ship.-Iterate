@@ -15,7 +15,7 @@ export interface CaseStudyData {
 export const caseStudies: Record<string, CaseStudyData> = {
   "InsightLoop": {
     projectName: "InsightLoop",
-    problem: "Traditional Business Intelligence tools rely on expensive database servers and compromise security by transmitting sensitive customer datasets to external cloud servers.",
+    problem: "Some business intelligence workflows require database infrastructure or uploading datasets to external services, which can add cost and privacy considerations.",
     solution: "A local-first, zero-friction analytical engine compiling and processing CSV/Excel files client-side using DuckDB-WASM, and integrating user-friendly Gemini AI translation.",
     keyFeatures: [
       "DuckDB-WASM analytical parsing entirely in-browser",
@@ -24,7 +24,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
       "PDF exports compiled completely inside client threads via jsPDF"
     ],
     technologies: ["Next.js", "TypeScript", "DuckDB-WASM", "Gemini API", "Supabase", "jsPDF"],
-    outcome: "Designed to deliver instant spreadsheet intelligence and visual dashboards locally under 3 seconds, preserving 100% data privacy and eliminating ongoing server database costs."
+    outcome: "Designed to analyze spreadsheets in the browser and reduce the need for database infrastructure. AI features may involve external requests; review data handling before uploading sensitive files."
   },
   "DocSim Checker": {
     projectName: "DocSim Checker",
@@ -37,7 +37,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
       "Streamlined editorial layout design for exported similarity reports"
     ],
     technologies: ["Next.js", "Python/Flask", "Gemini API", "Supabase", "Tailwind CSS"],
-    outcome: "Designed to run near-instant mathematical and semantic plagiarism checks with precision inside serverless runtime memory ceilings."
+    outcome: "Designed to compare document similarity using mathematical and semantic techniques within serverless runtime constraints. Similarity scores are not proof of plagiarism."
   },
   "Clario — Untangle Confusing Information": {
     projectName: "Clario — Untangle Confusing Information",
@@ -50,7 +50,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
       "Color-coded warning hierarchy for high, medium, and low concerns"
     ],
     technologies: ["Next.js", "Tailwind CSS", "Gemini API", "Vercel"],
-    outcome: "Designed to significantly minimize fine-print comprehension fatigue, flagging hidden risks and liabilities before contracts are finalized."
+    outcome: "Designed to make dense documents easier to understand and flag potential risks for further review; it is not a substitute for professional legal advice."
   },
   "NOKY": {
     projectName: "NOKY",
@@ -60,10 +60,10 @@ export const caseStudies: Record<string, CaseStudyData> = {
       "Adaptive text generation matching passages to current user skill gaps",
       "Interactive keyboard layout heatmap reflecting absolute speed & accuracy",
       "Full progressive gamification: streaks, achievements, and level-ups",
-      "Real-time Supabase leaderboards prompting high user return rates"
+      "Real-time Supabase leaderboards for friendly competition"
     ],
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Gemini API"],
-    outcome: "Designed to boost keyboard typing practice retention and proficiency through highly engaging, adaptive progression curves."
+    outcome: "Designed to support typing practice with adaptive progression and feedback."
   }
 };
 
@@ -74,15 +74,37 @@ interface CaseStudyModalProps {
 
 export default function CaseStudyModal({ projectName, onClose }: CaseStudyModalProps) {
   useEffect(() => {
-    if (projectName) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      document.body.style.overflow = "unset";
+    if (!projectName) return;
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    document.body.style.overflow = "hidden";
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
+    const close = dialog?.querySelector<HTMLButtonElement>('button[aria-label="Close Case Study"]');
+    close?.focus();
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      }
+      if (event.key === "Tab" && dialog) {
+        const focusable = Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex="0"]'));
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
     };
-  }, [projectName]);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKey);
+      previousFocus?.focus();
+    };
+  }, [projectName, onClose]);
 
   if (!projectName) return null;
 
@@ -98,7 +120,7 @@ export default function CaseStudyModal({ projectName, onClose }: CaseStudyModalP
       />
 
       {/* Modal Card */}
-      <div className="relative bg-[#1e293b]/95 border border-[#334155] rounded-2xl w-full max-w-3xl max-h-[85vh] overflow-y-auto shadow-2xl shadow-cyan-950/50 flex flex-col focus:outline-none">
+      <div role="dialog" aria-modal="true" aria-labelledby="case-study-title" className="relative bg-[#1e293b]/95 border border-[#334155] rounded-2xl w-full max-w-3xl max-h-[85vh] overflow-y-auto shadow-2xl shadow-cyan-950/50 flex flex-col focus:outline-none">
 
         {/* Header */}
         <div className="sticky top-0 bg-[#1e293b]/95 backdrop-blur-sm border-b border-[#334155]/60 px-6 py-5 flex items-center justify-between z-10">
@@ -106,7 +128,7 @@ export default function CaseStudyModal({ projectName, onClose }: CaseStudyModalP
             <span className="text-xs font-semibold tracking-wider text-[#06b6d4] uppercase font-mono">
               Deep Dive Case Study
             </span>
-            <h3 className="text-xl sm:text-2xl font-bold text-[#f8fafc] mt-0.5">
+            <h3 id="case-study-title" className="text-xl sm:text-2xl font-bold text-[#f8fafc] mt-0.5">
               {data.projectName}
             </h3>
           </div>
