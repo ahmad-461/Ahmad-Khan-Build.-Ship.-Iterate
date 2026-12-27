@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://muhammad-ahmad-khan.vercel.app"),
+  metadataBase: new URL("https://ahmad-khan-build-ship-iterate-xi.vercel.app"),
   title: "Muhammad Ahmad Khan — Full-Stack Developer & CS Student",
   description: "Computer Science student building AI-powered full-stack web tools. View live projects and get in touch.",
   icons: {
@@ -24,31 +24,22 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Muhammad Ahmad Khan — Full-Stack Developer & CS Student",
     description: "Computer Science student building AI-powered full-stack web tools. View live projects and get in touch.",
-    url: "https://muhammad-ahmad-khan.vercel.app", // standard portfolio url fallback
+    url: "https://ahmad-khan-build-ship-iterate-xi.vercel.app",
     siteName: "Muhammad Ahmad Khan Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Muhammad Ahmad Khan — Full-Stack Developer & CS Student Portfolio",
-      },
-    ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Muhammad Ahmad Khan — Full-Stack Developer & CS Student",
     description: "Computer Science student building AI-powered full-stack web tools. View live projects and get in touch.",
-    images: ["/og-image.png"],
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0f172a",
+  themeColor: "#f7f7f3",
 };
 
 export default function RootLayout({
@@ -59,7 +50,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0f172a] text-[#f8fafc] min-h-screen`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen`}
       >
         {children}
       </body>
